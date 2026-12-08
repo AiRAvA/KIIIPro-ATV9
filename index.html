@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-layout="signal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KIII Pro Android TV 9 firmware images based on Slimbox TV, DVB installer, and the Windows setup guide.">
+  <meta name="color-scheme" content="dark light">
+  <title>KIII Pro Firmware Center</title>
+  <link rel="stylesheet" href="./screen.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="frame top-inner">
+      <a class="brand" href="#main"><span aria-hidden="true" class="brand-icon">Ⅲ</span><span>KIII PRO<small>Firmware Center</small></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#downloads">Downloads</a><a href="#install">Install guide</a><a href="#screens">Screenshots</a>
+      </nav>
+      <a class="top-support" href="#support">Support</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="heading">
+      <div class="frame hero-inner">
+        <div class="hero-copy">
+          <p class="label hero-label"><span class="status-light" aria-hidden="true"></span> Release preview · December 2026</p>
+          <h1 id="heading">KIII Pro<br><em>Android TV 9</em></h1>
+          <p class="intro">Firmware and DVB installation for the KIII Pro TV box, based on Slimbox TV Android TV 9.</p>
+          <div class="actions"><a class="button primary" href="#downloads">Browse downloads</a><a class="button secondary" href="#install">Read install guide</a></div>
+        </div>
+        <figure class="hero-screen">
+          <a href="./assets/home.png" data-screen data-title="CleanYourTV home screen" aria-label="Enlarge the CleanYourTV home screen"><img src="./assets/home.png" alt="CleanYourTV home screen with a clock, weather and app dock" width="1672" height="941"></a>
+          <figcaption><span class="capture-dot" aria-hidden="true"></span> CleanYourTV home screen <span class="capture-meta">KIII PRO · EDITED CAPTURE</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="hardware" aria-label="Supported hardware and release status">
+      <dl class="frame hardware-grid">
+        <div><dt>Target board</dt><dd><code>gxm_q20x_3g</code></dd></div>
+        <div><dt>Memory / storage</dt><dd>3 GB RAM / 16 GB eMMC</dd></div>
+        <div><dt>Image checks</dt><dd>SHA-256 · Amlogic CRC</dd></div>
+        <div><dt>Device flash</dt><dd class="pending">Pending hardware test</dd></div>
+      </dl>
+    </section>
+    <section class="frame section" id="downloads" aria-labelledby="downloads-title">
+      <div class="section-head"><div><p class="label">Release files</p><h2 id="downloads-title">Downloads</h2></div><a class="quiet-link" href="./downloads/SHA256SUMS.txt" download>Download SHA-256 checksums</a></div>
+      <div class="featured-files">
+        <article class="feature"><div class="file-icon" aria-hidden="true">IMG</div><p class="label">Firmware · USB review</p><h3>Android TV 9 tuner image</h3><p>The custom Amlogic system image. Pair it with the Windows installer to deploy the tuner services and apps.</p><div class="file-action"><a class="button primary" href="https://drive.google.com/file/d/1gUCU85u6w-Yme03JmeBDnZ6KWzwFfcv4/view?usp=sharing">Download image</a><span>1.35 GB</span></div></article>
+        <article class="feature"><div class="file-icon" aria-hidden="true">ZIP</div><p class="label">Apps · DVB service</p><h3>Windows installer</h3><p>The one-step installer, Windows ADB tools, seven APKs, and the DVB service files.</p><div class="file-action"><a class="button secondary" href="./downloads/KIII-Pro-Windows-Installer.zip" download>Download installer</a><span>ZIP</span></div></article>
+      </div>
+      <h3 class="more-heading">Base image and other packages</h3>
+      <ul class="more-files">
+        <li><div><strong>Android TV 9 base image</strong><span>Android TV 9 base from Slimbox TV · 1.36 GB</span></div><a href="https://drive.google.com/file/d/1cXxgUxcxXtZ_NqCl0400M5xSw1ODlQUA/view?usp=sharing" aria-label="Download Android TV 9 base image">Download IMG</a></li>
+        <li><div><strong>DVB runtime snapshot</strong><span>Eight APKs and native DVB files for manual use</span></div><a href="./downloads/KIII-Pro-DVB-Runtime.zip" download aria-label="Download the DVB runtime snapshot">Download ZIP</a></li>
+        <li><div><strong>Custom build components</strong><span>LiveTV, TV Input, CleanYourTV, and tuner DTB reference</span></div><a href="./downloads/KIII-Pro-Build-Components.zip" download aria-label="Download custom build components">Download ZIP</a></li>
+      </ul>
+    </section>
+    <section class="guide-band" id="install" aria-labelledby="guide-title">
+      <div class="frame section guide">
+        <div><p class="label">Windows setup</p><h2 id="guide-title">Installation guide</h2><p class="guide-lead">For KIII Pro <code>gxm_q20x_3g</code> only. The tuner image passed offline checks across 11 partitions. Flashing and full deployment on a clean box are still unverified.</p><a class="quiet-link" href="./downloads/KIII-Pro-Install-EN.txt" download>Download the English guide</a></div>
+        <div>
+          <ol class="steps">
+            <li><h3>Prepare the box and files</h3><p>Before flashing, create a full backup of your box’s current system and keep it for rollback. Use a backup and restore procedure suitable for your hardware revision and installed firmware. Boxes may already run different custom firmware, so a shared factory image may be unsuitable for restoring your setup. Flashing can erase apps, settings, and channels. Download the tuner image and extract the Windows installer ZIP. Compare the image hash with the published SHA-256.</p></li>
+            <li><h3>Import the tuner image</h3><p>Install the Amlogic USB Burning Tool and its drivers on Windows. Select <strong>File → Import image</strong> and choose the USB review image. Use the box’s flashing-capable USB port and a data cable, then enter its burning mode.</p><p>Leave <strong>Overwrite key</strong> off. Stop after import unless you have a verified flashing procedure, including erase settings, for your board revision. If you start flashing, wait for success before disconnecting USB or power.</p></li>
+            <li><h3>Install the DVB apps and service</h3><p>Boot Android 9. On the same local network as the Windows PC, enable network ADB and find the box’s IP address. Full DVB setup requires the matching Android build, a clean TV setup, and ADB running as root. Approve the debugging prompt on the TV if shown.</p><p>In the extracted <code>one-step-install</code> folder, run the command below with your box’s actual address and approve the TV service’s root prompt if shown.</p><pre><code>Install-KIII-Pro.cmd -Address 192.168.0.25:5555</code></pre></li>
+            <li><h3>Scan channels and choose a home app</h3><p>When the installer reports <code>DVB service is running</code>, open <strong>KIII Pro LiveTV</strong> and scan for channels. Select CleanYourTV as your home app in Android settings if you want to use it.</p></li>
+          </ol>
+          <details><summary>File checks and APK-only installation</summary><p><code>Install-KIII-Pro.cmd -VerifyOnly</code> verifies the installer files offline. Use <code>Install-KIII-Pro.cmd -Address 192.168.0.25:5555 -ApksOnly</code> to install the seven APKs without deploying the DVB service.</p><p>To check a firmware image on Windows, run <code>Get-FileHash</code> in PowerShell and compare the result to the SHA-256 file.</p><pre><code>Get-FileHash .\KIII-Pro-Android9-tuner-system-USB-REVIEW.img -Algorithm SHA256</code></pre></details>
+        </div>
+      </div>
+    </section>
+    <section class="frame section" id="screens" aria-labelledby="screens-title">
+      <div class="section-head"><div><p class="label">Device captures</p><h2 id="screens-title">On the TV box</h2></div><p>Captured during development on KIII Pro.</p></div>
+      <div class="screens-grid">
+        <figure><a href="./assets/home.png" data-screen data-title="CleanYourTV home screen" aria-label="Enlarge the CleanYourTV home screen"><img src="./assets/home.png" alt="Home screen with clock, weather and app shortcuts" width="1672" height="941" loading="lazy"></a><figcaption>CleanYourTV home screen · date and weather edited</figcaption></figure>
+        <figure><a href="./assets/satellite.png" data-screen data-title="Satellite antenna settings" aria-label="Enlarge satellite antenna settings"><img src="./assets/satellite.png" alt="Satellite antenna settings with satellite, transponder, and LNB rows" width="1920" height="1080" loading="lazy"></a><figcaption>Satellite antenna settings</figcaption></figure>
+        <figure><a href="./assets/recording.png" data-screen data-title="Recording library" aria-label="Enlarge the recording library"><img src="./assets/recording.png" alt="Recording library with SD card storage selected" width="1920" height="1080" loading="lazy"></a><figcaption>Recording library</figcaption></figure>
+      </div>
+    </section>
+    <section class="frame section support" id="support" aria-labelledby="support-title">
+      <div class="support-panel"><div><p class="label">PayPal donations</p><h2 id="support-title">Support the project</h2><p>Use this email as the recipient in PayPal’s Send &amp; Request.</p></div><div class="support-actions"><div class="recipient"><code id="paypal-email">airava@gmail.com</code><button type="button" id="copy-email">Copy</button></div><a class="button primary" href="https://www.paypal.com/us/cshelp/article/how-do-i-send-money-help293">PayPal instructions</a><span id="copy-status" role="status"></span></div></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="frame"><span>KIII Pro Firmware Center</span><a href="#main">Back to top</a></div></footer>
+  <dialog id="capture-dialog" aria-labelledby="capture-title"><div class="dialog-head"><h2 id="capture-title"></h2><form method="dialog"><button class="button secondary" autofocus>Close</button></form></div><img id="full-screen" alt=""></dialog>
+</body>
+</html>

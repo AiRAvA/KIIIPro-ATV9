@@ -1,0 +1,12 @@
+KIII Pro — English installation guide
+
+This package is for **KIII Pro gxm_q20x_3g, 3 GB RAM, 16 GB eMMC**. The Android TV 9 base comes from Slimbox TV. The image passed offline SHA‑256 and Amlogic CRC checks, and all 11 partitions were unpacked and verified. A test flash and a full deployment on a clean box are still unverified.
+
+1. Before flashing, create a full backup of your box’s current system and keep it for rollback. Use a backup and restore procedure suitable for your hardware revision and installed firmware. Boxes may already run different custom firmware, so a shared factory image may be unsuitable for restoring your setup. Flashing can erase settings, channels and apps.
+2. On Windows, open **Amlogic USB Burning Tool** with its drivers installed. Choose **File → Import image** and open `kiii-current-system/KIII-Pro-Android9-tuner-system-USB-REVIEW.img`. You can check the import without pressing **Start**.
+3. Connect the KIII Pro using a data cable and the box’s flashing-capable USB port, then enter USB burning mode. Proceed once the tool shows the connected device. Leave **Overwrite key** off. If you lack verified erase settings for this hardware revision, stop after import. If you start flashing using a verified procedure for your board, wait for success before disconnecting USB or power.
+4. Boot Android 9, connect the box to the same network as the PC, and check its IP address. Enable network ADB. Full DVB deployment requires ADB running as root. Approve the debugging prompt on the TV if it appears.
+5. From `one-step-install`, run **`Install-KIII-Pro.cmd`**. Run `Install-KIII-Pro.cmd -Address 192.168.0.25:5555` from that folder, using the box’s actual address. Approve the TV service’s root prompt on the TV if shown.
+6. When you see `DVB service is running`, open **KIII Pro LiveTV** and scan for channels. You can select CleanYourTV as the home app in Android settings.
+
+`Install-KIII-Pro.cmd -VerifyOnly` checks the files without connecting to the box. `Install-KIII-Pro.cmd -ApksOnly` installs the seven APKs without deploying DVB. Full deployment is intended for a clean installation. Personal data and the previous channel list are outside the package.

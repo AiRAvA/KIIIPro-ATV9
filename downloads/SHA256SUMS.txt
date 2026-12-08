@@ -1,0 +1,5 @@
+002d427df0857ccb32b47e900b5b3c645bda04f4ef3ed60b0ea4ca6be7f3c7d3  KIII-Pro-Android9-BASE.img
+75805667e67fa2c3fb8f6e81edad18254f97198de4056339760dc9df283c06b8  KIII-Pro-Android9-tuner-system-USB-REVIEW.img
+2fbb04eb148a337d06b0439258bfb8b52bee164a256100e7d23893132a10425a  KIII-Pro-Build-Components.zip
+8850eb7a29825f7a1bcbb077252baefe64dc5aca3b28b3d8efbb0e7b8643f34f  KIII-Pro-DVB-Runtime.zip
+c50d8aa6110bad8a2435d9313abe649c26acedac767b81855b8c3eab540d443a  KIII-Pro-Windows-Installer.zip
